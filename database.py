@@ -8,7 +8,7 @@ from sklearn.metrics import classification_report, confusion_matrix
 conn = mysql.connector.connect(
     host="localhost",
     user="root",
-    password="Rahul@2005",   # Replace with your actual password
+    password=os.getenv("MYSQL_PASSWORD"),   # Replace with your actual password
     database="LoanPrediction"
 )
 
