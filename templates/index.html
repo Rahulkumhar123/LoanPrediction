@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Loan Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<script>
+document.querySelectorAll('input[type="number"]').forEach(input => {
+    input.addEventListener('wheel', function(e) {
+        e.preventDefault();
+    });
+});
+</script>
+<div class="container">
+
+<h2 class="title">Loan Prediction System</h2>
+
+<form action="/predict" method="POST">
+
+Loan Amount
+<input type="number" name="loan_amount"><br><br>
+
+Income
+<input type="number" name="income"><br><br>
+
+Credit Score
+<input type="number" name="Credit_Score"><br><br>
+
+Property Value
+<input type="number" name="property_value"><br><br>
+
+LTV
+<input type="number" step="0.01" name="LTV"><br><br>
+
+Rate of Interest
+<input type="number" step="0.01" name="rate_of_interest"><br><br>
+
+Term
+<input type="number" name="term"><br><br>
+
+loan Type
+<select name="loan_type" id="loan_type">
+    <option value="">-- Select loan type --</option>
+    <option value="type1">type1</option>
+    <option value="type2" >type2</option>
+    <option value="type3" >type3</option>
+    
+</select>
+<br><br>
+
+Loan Purpose
+
+<select name="loan_purpose" id="loan_purpose">
+    <option value="">-- Select loan purpose --</option>
+    <option value="p1">p1</option>
+    <option value="p3" >p3</option>
+    <option value="p4" >p4</option>
+    
+</select>
+<br><br>
+
+Credit worthiness
+<select name="Credit_Worthiness" id="Credit_Worthiness">
+    <option value="">-- Select credit worthiness --</option>
+    <option value="l1">l1</option>
+  
+</select>
+<br><br>
+
+Credit Type
+
+<select name="credit_type" id="credit_type">
+    <option value="">-- Select credit Type --</option>
+    <option value="EXP">EXP</option>
+    <option value="EQUI">EQUI</option>
+    <option value="CRIF">CRIF</option>
+     <option value="CIB">CIB</option>
+  
+</select>
+<br><br>
+
+Age
+
+<select name="age" id="age" required>
+    <option value="">-- Select Age --</option>
+    <option value="<25">&lt;25</option>
+    <option value="25-34">25-34</option>
+    <option value="35-44">35-44</option>
+    <option value="45-54">45-54</option>
+    <option value="55-64">55-64</option>
+    <option value="65-74">65-74</option>
+    <option value=">74">&gt;74</option>
+</select>
+<br><br>
+
+Gender
+
+
+<select name="Gender" id="Gender">
+    <option value="">-- Select Gender --</option>
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+    <option value="Joint">Joint</option>
+    <option value="Sex Not Available">Sex Not Available</option>
+</select>
+<br><br>
+
+Region
+
+<select name="Region" id="Region">
+    <option value="">-- Select Region --</option>
+    <option value="North">North</option>
+    <option value="south">south</option>
+    <option value="central">central</option>
+  
+</select>
+<br><br>
+
+Occupancy Type
+
+<select name="occupancy_type" id="occupancy_type">
+    <option value="">-- Select Occupancy Type --</option>
+    <option value="pr">pr</option>
+    <option value="ir">ir</option>
+  
+</select>
+<br><br>
+
+<button type="submit" >Predict </button>
+
+</form>
+
+{% if prediction %}
+<div class="result">
+
+
+<h2>Prediction : {{ prediction }}</h2>
+</div>
+
+{% endif %}
+</div>
+
+</body>
+
+</html>
